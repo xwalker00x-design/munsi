@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Each customer has a separate office">
+  <defs>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#14352c" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="620" fill="#f4f0e6"/>
+  <text x="48" y="46" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2" fill="#9a6b24">SEPARATE OFFICES</text>
+  <text x="48" y="78" font-family="Georgia, serif" font-size="28" fill="#14352c">Clinic and jewellery never share an office</text>
+  <text x="48" y="104" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#4d5b55">One host can run many customers. Each customer still gets a locked office of their own.</text>
+
+  <rect x="450" y="128" width="300" height="64" rx="12" fill="#14352c" filter="url(#s)"/>
+  <text x="600" y="166" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#fff">Munsi host</text>
+
+  <line x1="600" y1="192" x2="600" y2="220" stroke="#14352c" stroke-width="1.5"/>
+  <line x1="200" y1="220" x2="1000" y2="220" stroke="#14352c" stroke-width="1.5"/>
+  <line x1="200" y1="220" x2="200" y2="244" stroke="#14352c" stroke-width="1.5"/>
+  <line x1="600" y1="220" x2="600" y2="244" stroke="#14352c" stroke-width="1.5"/>
+  <line x1="1000" y1="220" x2="1000" y2="244" stroke="#14352c" stroke-width="1.5"/>
+
+  <rect x="48" y="244" width="304" height="200" rx="12" fill="#fff" stroke="#d7c7a4" filter="url(#s)"/>
+  <rect x="48" y="244" width="304" height="10" rx="4" fill="#1f6f5b"/>
+  <text x="200" y="286" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#14352c">Clinic A</text>
+  <text x="200" y="312" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9a6b24">LOCKED OFFICE</text>
+  <text x="200" y="342" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Own 3D clinic office</text>
+  <text x="200" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Own WhatsApp and Instagram</text>
+  <text x="200" y="390" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Own files, memory, database</text>
+  <text x="200" y="418" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#14352c">Cannot open Jewellery B</text>
+
+  <rect x="448" y="244" width="304" height="200" rx="12" fill="#fff" stroke="#d7c7a4" filter="url(#s)"/>
+  <rect x="448" y="244" width="304" height="10" rx="4" fill="#8a6a2f"/>
+  <text x="600" y="286" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#14352c">Jewellery B</text>
+  <text x="600" y="312" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9a6b24">LOCKED OFFICE</text>
+  <text x="600" y="342" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Own 3D shop office</text>
+  <text x="600" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Own WhatsApp and Instagram</text>
+  <text x="600" y="390" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Own files, memory, database</text>
+  <text x="600" y="418" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#14352c">Cannot open Clinic A</text>
+
+  <rect x="848" y="244" width="304" height="200" rx="12" fill="#fff" stroke="#d7c7a4" filter="url(#s)"/>
+  <rect x="848" y="244" width="304" height="10" rx="4" fill="#1d4f6e"/>
+  <text x="1000" y="286" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#14352c">Shop C</text>
+  <text x="1000" y="312" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9a6b24">LOCKED OFFICE</text>
+  <text x="1000" y="342" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Own 3D office</text>
+  <text x="1000" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Own WhatsApp and Instagram</text>
+  <text x="1000" y="390" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Own files, memory, database</text>
+  <text x="1000" y="418" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#14352c">Cannot open A or B</text>
+
+  <rect x="48" y="472" width="1104" height="108" rx="12" fill="#14352c"/>
+  <text x="600" y="512" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#fff">Shared only: login door, work queue, backups, admin.</text>
+  <text x="600" y="540" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#d7e6df">A clinic owner never sees a jewellery shop. A jewellery owner never sees a clinic.</text>
+  <text x="600" y="562" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#d7e6df">If the Mac is busy, jobs wait in line. Waiting does not mix data.</text>
+</svg>

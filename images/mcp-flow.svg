@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="How Munsi connects MCP tools">
+  <defs>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#14352c" flood-opacity="0.08"/>
+    </filter>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#9a6b24"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="520" fill="#f4f0e6"/>
+  <text x="48" y="46" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2" fill="#9a6b24">MCP CONNECT</text>
+  <text x="48" y="78" font-family="Georgia, serif" font-size="28" fill="#14352c">How each office plugs in WhatsApp and other tools</text>
+  <text x="48" y="104" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#4d5b55">MCP is the plug. The owner signs in once. That office’s AI can then use the tool. Tokens stay inside that office.</text>
+
+  <rect x="48" y="140" width="190" height="120" rx="12" fill="#fff" stroke="#d7c7a4" filter="url(#s)"/>
+  <text x="143" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#14352c">Owner</text>
+  <text x="143" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4d5b55">Taps Connect</text>
+
+  <line x1="238" y1="200" x2="278" y2="200" stroke="#9a6b24" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="286" y="140" width="190" height="120" rx="12" fill="#fff" stroke="#d7c7a4" filter="url(#s)"/>
+  <text x="381" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#14352c">Official login</text>
+  <text x="381" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4d5b55">WhatsApp / Meta / Google</text>
+
+  <line x1="476" y1="200" x2="516" y2="200" stroke="#9a6b24" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="524" y="140" width="190" height="120" rx="12" fill="#14352c" filter="url(#s)"/>
+  <text x="619" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#fff">MCP plug</text>
+  <text x="619" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#d7e6df">Tool list for this office</text>
+
+  <line x1="714" y1="200" x2="754" y2="200" stroke="#9a6b24" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="762" y="140" width="190" height="120" rx="12" fill="#fff" stroke="#d7c7a4" filter="url(#s)"/>
+  <text x="857" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#14352c">AI worker</text>
+  <text x="857" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4d5b55">Reads and drafts</text>
+
+  <line x1="952" y1="200" x2="992" y2="200" stroke="#9a6b24" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="1000" y="140" width="152" height="120" rx="12" fill="#fff" stroke="#d7c7a4" filter="url(#s)"/>
+  <text x="1076" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#14352c">Owner yes</text>
+  <text x="1076" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4d5b55">Then send</text>
+
+  <rect x="48" y="300" width="352" height="172" rx="12" fill="#fff" stroke="#d7c7a4"/>
+  <text x="72" y="336" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#14352c">Phase 1 MCP tools</text>
+  <text x="72" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">WhatsApp Business</text>
+  <text x="72" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Instagram business</text>
+  <text x="72" y="414" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Gmail</text>
+  <text x="72" y="438" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Browser, if no official plug</text>
+
+  <rect x="424" y="300" width="352" height="172" rx="12" fill="#fff" stroke="#d7c7a4"/>
+  <text x="448" y="336" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#14352c">Later MCP tools</text>
+  <text x="448" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Google Calendar</text>
+  <text x="448" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Drive and Sheets</text>
+  <text x="448" y="414" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Website forms</text>
+  <text x="448" y="438" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Phone or SMS tools</text>
+
+  <rect x="800" y="300" width="352" height="172" rx="12" fill="#fff" stroke="#d7c7a4"/>
+  <text x="824" y="336" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#14352c">Safety rules</text>
+  <text x="824" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">No password typed in chat</text>
+  <text x="824" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">One login per office</text>
+  <text x="824" y="414" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Admin can switch a tool off</text>
+  <text x="824" y="438" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4d5b55">Clinic A cannot use B’s plug</text>
+</svg>

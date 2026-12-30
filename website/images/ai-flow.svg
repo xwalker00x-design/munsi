@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="Munsi AI module flow">
+  <defs>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#14352c" flood-opacity="0.08"/>
+    </filter>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#b8893d"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="520" fill="#f6f1e7"/>
+  <text x="48" y="46" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2" fill="#b8893d">AI MODULE</text>
+  <text x="48" y="78" font-family="Georgia, serif" font-size="28" fill="#14352c">How a job reaches the model</text>
+  <text x="48" y="104" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#5b675f">The 3D office only shows the work. The AI module plans, writes, speaks, and calls tools.</text>
+
+  <rect x="48" y="140" width="180" height="120" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <text x="138" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#14352c">Owner ask</text>
+  <text x="138" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5b675f">Chat, voice, routine</text>
+
+  <line x1="228" y1="200" x2="268" y2="200" stroke="#b8893d" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="276" y="140" width="180" height="120" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <text x="366" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#14352c">Chief</text>
+  <text x="366" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5b675f">Picks the desk</text>
+
+  <line x1="456" y1="200" x2="496" y2="200" stroke="#b8893d" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="504" y="140" width="180" height="120" rx="12" fill="#14352c" filter="url(#s)"/>
+  <text x="594" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#fff">Work queue</text>
+  <text x="594" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#d7e6df">If host is busy, wait</text>
+
+  <line x1="684" y1="200" x2="724" y2="200" stroke="#b8893d" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="732" y="140" width="180" height="120" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <text x="822" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#14352c">AI worker</text>
+  <text x="822" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5b675f">Model + tools</text>
+
+  <line x1="912" y1="200" x2="952" y2="200" stroke="#b8893d" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="960" y="140" width="192" height="120" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <text x="1056" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#14352c">Office update</text>
+  <text x="1056" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5b675f">Walk, glow, report</text>
+
+  <rect x="48" y="300" width="352" height="172" rx="12" fill="#fff" stroke="#e4d7bc"/>
+  <text x="72" y="336" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#14352c">What admin controls</text>
+  <text x="72" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Default model and provider</text>
+  <text x="72" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Daily message and token caps</text>
+  <text x="72" y="414" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Voice on or off</text>
+  <text x="72" y="438" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Image jobs on or off</text>
+
+  <rect x="424" y="300" width="352" height="172" rx="12" fill="#fff" stroke="#e4d7bc"/>
+  <text x="448" y="336" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#14352c">What stays private</text>
+  <text x="448" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Each office has its own memory</text>
+  <text x="448" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">WhatsApp and Instagram tokens</text>
+  <text x="448" y="414" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Browser profile for that shop</text>
+  <text x="448" y="438" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">No shared AI history across shops</text>
+
+  <rect x="800" y="300" width="352" height="172" rx="12" fill="#fff" stroke="#e4d7bc"/>
+  <text x="824" y="336" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#14352c">If the model fails</text>
+  <text x="824" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Retry once</text>
+  <text x="824" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Fall back to the spare model</text>
+  <text x="824" y="414" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Tell the owner in plain words</text>
+  <text x="824" y="438" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Do not send a half-ready post</text>
+</svg>

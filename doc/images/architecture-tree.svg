@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Munsi architecture tree">
+  <defs>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#14352c" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="620" fill="#f6f1e7"/>
+  <text x="48" y="46" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2" fill="#b8893d">ARCHITECTURE</text>
+  <text x="48" y="78" font-family="Georgia, serif" font-size="28" fill="#14352c">From the owner’s screen to daily tools</text>
+  <text x="48" y="104" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#5b675f">Apps open the office. The server runs the work. Chief assigns desks. Tools stay connected per customer.</text>
+
+  <rect x="48" y="140" width="252" height="200" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <text x="72" y="176" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b8893d">01  APPS</text>
+  <text x="72" y="208" font-family="Georgia, serif" font-size="20" fill="#14352c">What the owner opens</text>
+  <text x="72" y="244" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Android</text>
+  <text x="72" y="268" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Web</text>
+  <text x="72" y="292" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Mac and Windows</text>
+
+  <rect x="324" y="140" width="252" height="200" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <text x="348" y="176" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b8893d">02  OFFICE</text>
+  <text x="348" y="208" font-family="Georgia, serif" font-size="20" fill="#14352c">3D screen</text>
+  <text x="348" y="244" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Chief and desks</text>
+  <text x="348" y="268" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Walk, glow, approve</text>
+  <text x="348" y="292" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Hindi and English</text>
+
+  <rect x="600" y="140" width="252" height="200" rx="12" fill="#14352c" filter="url(#s)"/>
+  <text x="624" y="176" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#e2c36a">03  SERVER</text>
+  <text x="624" y="208" font-family="Georgia, serif" font-size="20" fill="#fff">Always-on brain</text>
+  <text x="624" y="244" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#d7e6df">Login and private office</text>
+  <text x="624" y="268" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#d7e6df">Queue, AI, routines</text>
+  <text x="624" y="292" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#d7e6df">Admin and backups</text>
+
+  <rect x="876" y="140" width="276" height="200" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <text x="900" y="176" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#b8893d">04  TOOLS</text>
+  <text x="900" y="208" font-family="Georgia, serif" font-size="20" fill="#14352c">Connected work</text>
+  <text x="900" y="244" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">WhatsApp Business</text>
+  <text x="900" y="268" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Instagram and Gmail</text>
+  <text x="900" y="292" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Calendar, files, browser</text>
+
+  <rect x="48" y="372" width="1104" height="208" rx="12" fill="#fff" stroke="#e4d7bc"/>
+  <text x="72" y="412" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#14352c">One customer path</text>
+  <rect x="72" y="440" width="200" height="88" rx="10" fill="#f6f1e7"/>
+  <text x="172" y="478" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#14352c">Owner opens Munsi</text>
+  <text x="172" y="500" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5b675f">Any device</text>
+  <text x="292" y="488" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#b8893d">→</text>
+  <rect x="320" y="440" width="200" height="88" rx="10" fill="#f6f1e7"/>
+  <text x="420" y="478" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#14352c">HTTPS door</text>
+  <text x="420" y="500" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5b675f">Load balancer</text>
+  <text x="540" y="488" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#b8893d">→</text>
+  <rect x="568" y="440" width="220" height="88" rx="10" fill="#f6f1e7"/>
+  <text x="678" y="478" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#14352c">Private office</text>
+  <text x="678" y="500" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5b675f">This customer only</text>
+  <text x="808" y="488" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#b8893d">→</text>
+  <rect x="836" y="440" width="280" height="88" rx="10" fill="#f6f1e7"/>
+  <text x="976" y="478" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#14352c">Chief sends the desk</text>
+  <text x="976" y="500" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5b675f">AI + WhatsApp / Instagram</text>
+</svg>

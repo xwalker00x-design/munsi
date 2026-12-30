@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-label="Doctor and jewellery office templates">
+  <rect width="1100" height="560" fill="#f4efe4"/>
+  <text x="550" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1c3d34">Two first office looks</text>
+  <text x="550" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b66">Same 3D office engine. Different desks after the customer picks a template.</text>
+
+  <rect x="40" y="80" width="500" height="450" rx="14" fill="#eef5f1" stroke="#2f6f5e"/>
+  <text x="290" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#1c3d34">Doctor / clinic office</text>
+  <polygon points="290,150 470,230 290,310 110,230" fill="#d7e6dc" stroke="#7aa08c"/>
+  <polygon points="290,210 340,232 290,254 240,232" fill="#2f6f5e"/>
+  <text x="290" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1c3d34">Chief</text>
+  <polygon points="170,250 210,268 170,286 130,268" fill="#4f8f78"/>
+  <text x="170" y="308" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1c3d34">Front desk</text>
+  <polygon points="410,250 450,268 410,286 370,268" fill="#4f8f78"/>
+  <text x="410" y="308" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1c3d34">Inbox</text>
+  <polygon points="200,180 236,196 200,212 164,196" fill="#6b8f82"/>
+  <text x="200" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1c3d34">Social</text>
+  <polygon points="380,180 416,196 380,212 344,196" fill="#6b8f82"/>
+  <text x="380" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1c3d34">Follow-up</text>
+  <text x="290" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3d4d48">Appointments, WhatsApp, Instagram,</text>
+  <text x="290" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3d4d48">reminders. No medical diagnosis.</text>
+  <text x="290" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Morning: WhatsApp appointment requests</text>
+  <text x="290" y="432" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Afternoon: Instagram draft for approval</text>
+  <text x="290" y="454" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Evening: tomorrow reminder list</text>
+  <text x="290" y="500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1c3d34">Calm clinic look: white and sage green</text>
+
+  <rect x="560" y="80" width="500" height="450" rx="14" fill="#f8f1e4" stroke="#8a6a2f"/>
+  <text x="810" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#1c3d34">Jewellery shop office</text>
+  <polygon points="810,150 990,230 810,310 630,230" fill="#ead9b4" stroke="#b08958"/>
+  <polygon points="810,210 860,232 810,254 760,232" fill="#8a6a2f"/>
+  <text x="810" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1c3d34">Chief</text>
+  <polygon points="690,250 730,268 690,286 650,268" fill="#c4a35a"/>
+  <text x="690" y="308" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1c3d34">Catalogue</text>
+  <polygon points="930,250 970,268 930,286 890,268" fill="#c4a35a"/>
+  <text x="930" y="308" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1c3d34">Inbox</text>
+  <polygon points="720,180 756,196 720,212 684,196" fill="#a7843d"/>
+  <text x="720" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1c3d34">Social</text>
+  <polygon points="900,180 936,196 900,212 864,196" fill="#a7843d"/>
+  <text x="900" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1c3d34">Orders</text>
+  <text x="810" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3d4d48">Catalogue questions, WhatsApp,</text>
+  <text x="810" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3d4d48">Instagram, buyer follow-up.</text>
+  <text x="810" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Morning: unread WhatsApp enquiries</text>
+  <text x="810" y="432" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Midday: Instagram comment replies</text>
+  <text x="810" y="454" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Evening: hot buyers for the owner to call</text>
+  <text x="810" y="500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1c3d34">Shop look: cream, gold, and deep green</text>
+</svg>

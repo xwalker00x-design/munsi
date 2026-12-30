@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Munsi — Product Plan</title>
+  <style>
+    :root { --ink:#14352c; --muted:#4d5b55; --gold:#9a6b24; --paper:#f4f0e6; --card:#fff; --line:#d7c7a4; --teal:#1f6f5b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e7e0d2; color: #24332e; font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; }
+    .page { max-width: 1080px; margin: 24px auto; background: var(--paper); padding: 48px 56px 64px; box-shadow: 0 10px 40px rgba(20,53,44,.12); }
+    .cover { min-height: 340px; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--line); margin-bottom: 28px; padding-bottom: 28px; }
+    .eyebrow { letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-size: 12px; margin: 0 0 12px; font-weight: 700; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 52px; margin: 0 0 8px; color: var(--ink); font-weight: 500; }
+    .lead { font-size: 19px; color: var(--muted); max-width: 780px; }
+    .meta { margin-top: 24px; font-size: 14px; color: var(--muted); }
+    h2 { font-family: Georgia, "Times New Roman", serif; color: var(--ink); font-size: 26px; margin: 40px 0 12px; font-weight: 500; }
+    h3 { color: var(--ink); font-size: 17px; margin: 22px 0 8px; }
+    p, li { font-size: 16px; }
+    ul, ol { padding-left: 22px; }
+    img { width: 100%; height: auto; display: block; }
+    figure { margin: 16px 0 24px; background: var(--card); border: 1px solid var(--line); padding: 10px; border-radius: 12px; }
+    figcaption { font-size: 12px; color: var(--muted); padding: 8px 4px 2px; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .card { background: var(--card); border: 1px solid var(--line); padding: 16px; border-radius: 12px; }
+    .card strong { display: block; color: var(--ink); margin-bottom: 4px; }
+    .card span { font-size: 14px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); margin: 12px 0 20px; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--ink); color: #fff; font-weight: 600; }
+    .note { font-size: 14px; color: var(--muted); }
+    .toc { font-size: 14px; columns: 2; }
+    .rule { background: #14352c; color: #fff; padding: 16px 18px; border-radius: 12px; margin: 16px 0 8px; }
+    .rule strong { color: #e2c36a; }
+    .ask { background: var(--ink); color: #fff; padding: 22px 24px; margin-top: 28px; border-radius: 12px; }
+    .ask h2, .ask li, .ask p { color: #fff; }
+    @media print {
+      body { background: #fff; }
+      .page { margin: 0; box-shadow: none; max-width: none; padding: 22px; }
+      figure, .card, table, h2, h3 { break-inside: avoid; }
+    }
+    @media (max-width: 720px) {
+      .page { margin: 0; padding: 24px 18px 40px; }
+      h1 { font-size: 38px; }
+      .cards, .toc { grid-template-columns: 1fr; columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="cover">
+      <p class="eyebrow">Product plan for review</p>
+      <h1>Munsi</h1>
+      <p class="lead">A 3D AI office for Indian clinics and shops. Each customer gets a separate office. The offices run 24×7 on a cluster of Macs and VPS. We add machines as we grow, so host cost stays lower.</p>
+      <div class="rule"><strong>Simple rule.</strong> One customer, one private office. Clinic and jewellery never share chats, WhatsApp, files, or staff.</div>
+      <p class="meta">30 December 2026<br>Prepared by Yasir<br>For review and approval</p>
+    </section>
+
+    <h2>Contents</h2>
+    <ol class="toc">
+      <li>Summary</li>
+      <li>3D office and movement</li>
+      <li>Architecture</li>
+      <li>24×7 Mac and VPS cluster</li>
+      <li>One public door</li>
+      <li>Database and files</li>
+      <li>AI module</li>
+      <li>Many customers</li>
+      <li>Admin panel and controls</li>
+      <li>Features, voice, connections</li>
+      <li>Automation and templates</li>
+      <li>How the cluster grows</li>
+      <li>Build phases</li>
+      <li>Important notes</li>
+      <li>MCP connect</li>
+      <li>Pricing and where cost comes from</li>
+      <li>Customer problem and daily flow</li>
+      <li>Login, devices, languages</li>
+      <li>Security, privacy, legal</li>
+      <li>Timeline, team, monitoring</li>
+      <li>Pilot go-live checklist</li>
+    </ol>
+
+    <h2>1. Summary</h2>
+    <div class="rule"><strong>In simple words.</strong> Munsi is a digital office. The owner talks to Chief. Chief gives work to the desks. Each shop or clinic has its own office. Those offices stay on day and night on our Macs and VPS.</div>
+    <p>A business owner signs up and picks one office type: clinic, or jewellery. That customer gets Chief plus 4 or 5 desks. The home screen is a 3D office. The owner talks by chat or voice. Chief walks to the right desk, asks for the work, and reports back.</p>
+    <p>Clinic A cannot open Jewellery B. Jewellery B cannot open Clinic A.</p>
+    <div class="cards">
+      <div class="card"><strong>3D office</strong><span>Full office on one screen. Staff walk, work, and return.</span></div>
+      <div class="card"><strong>Separate office</strong><span>Each customer has their own chats and connected apps.</span></div>
+      <div class="card"><strong>24×7 cluster</strong><span>Macs and VPS stay on. We add a machine when we need more room.</span></div>
+      <div class="card"><strong>Admin panel</strong><span>See usage, set caps, pause an office, restore one customer.</span></div>
+    </div>
+
+    <h2>2. 3D office and movement</h2>
+    <p>Munsi will not look like a photo of a real office. It will be a stylised 3D office. The camera stays high and wide, so every desk is visible. When a task arrives, Chief does not only send a text. Chief walks to Social or Inbox and asks that desk to do the job.</p>
+    <figure>
+      <img src="images/munsi-3d-full-office.jpg" alt="Full 3D Munsi office">
+      <figcaption>Concept: full 3D office on one screen. Chief, Owner, Social, and Inbox.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/office-empty.jpg" alt="Empty office chairs before staff sit">
+      <figcaption>The live demo uses this office. Staff sit, then get up and walk.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/munsi-chief-asks.jpg" alt="Chief gets up and asks Social for the work">
+      <figcaption>Chief gets up from the chair, walks to Social, and asks: please do this work.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/office-movement.svg" alt="Character movement states">
+      <figcaption>Idle, task arrives, characters walk, desk works, Chief reports.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>State</th><th>What the character does</th><th>What the owner sees</th></tr></thead>
+      <tbody>
+        <tr><td>Idle</td><td>Sits at own desk</td><td>Quiet office, full view</td></tr>
+        <tr><td>Task given</td><td>Chief stands and listens</td><td>Chat or voice from the owner</td></tr>
+        <tr><td>Assigned</td><td>Chief walks to the desk</td><td>Walking path and a short ask</td></tr>
+        <tr><td>Working</td><td>Desk screen lights up</td><td>Status Working</td></tr>
+        <tr><td>Needs you</td><td>Desk waits, or walks to Owner</td><td>Approval card</td></tr>
+        <tr><td>Done</td><td>Chief returns</td><td>Report of what was done</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Architecture</h2>
+    <p>The phone shows the 3D office. The cluster does the work. Each customer office keeps its own AI, files, and connected tools.</p>
+    <figure>
+      <img src="images/architecture-tree.svg" alt="Munsi architecture">
+      <figcaption>Apps, 3D office, always-on server, and connected tools.</figcaption>
+    </figure>
+
+    <h2>4. 24×7 Mac and VPS cluster</h2>
+    <p>The plan is to buy Macs, and later VPS, and join them as one always-on server. This is a cluster. Customers never see the machines. They open one Munsi address.</p>
+    <figure>
+      <img src="images/munsi-mac-cluster.jpg" alt="Mac mini cluster with UPS">
+      <figcaption>Owned Macs joined as one always-on server. UPS keeps them up in a short power cut.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/stack-tree.svg" alt="Mac and VPS cluster stack">
+      <figcaption>One public door, private offices, AI, admin, and database on the cluster.</figcaption>
+    </figure>
+    <h3>How the cluster works</h3>
+    <ol>
+      <li>Start with one Mac mini. Keep it awake, on UPS, with public internet and HTTPS.</li>
+      <li>When that Mac is full, buy another Mac and join it to the same cluster.</li>
+      <li>When we need a datacenter machine, add a VPS to the same cluster.</li>
+      <li>Each customer office stays private, on whichever machine holds it.</li>
+      <li>If one machine is busy or down, the door can send work to a healthy machine.</li>
+    </ol>
+    <h3>What we set on each machine</h3>
+    <ul>
+      <li>Always on. No sleep.</li>
+      <li>UPS and stable internet.</li>
+      <li>Public IP, Munsi domain, and HTTPS.</li>
+      <li>Each customer office in its own private space, with its own files.</li>
+      <li>Daily backup copied off that machine.</li>
+    </ul>
+    <h3>Why host cost comes down</h3>
+    <ul>
+      <li>We own the Macs. We pay once, then power and internet.</li>
+      <li>We do not rent a new cloud server for every customer.</li>
+      <li>When we need more room, we add one Mac or one VPS. We do not rebuild the product.</li>
+      <li>AI, WhatsApp, and voice still cost by use. Admin caps keep that spend in control.</li>
+    </ul>
+    <p>A 128 GB PC can also join later if we want one large machine. The main path is more Macs and VPS in one cluster.</p>
+
+    <h2>5. One public door</h2>
+    <p>The public door is the load balancer. It is the only address customers open. In the first build it can live on the first Mac. Later it sits in front of the whole cluster.</p>
+    <ul>
+      <li>Accept HTTPS on the Munsi domain.</li>
+      <li>Send the owner to login, then to that customer’s private office.</li>
+      <li>Check which Mac or VPS is healthy.</li>
+      <li>Keep the same public name when we add machines.</li>
+    </ul>
+    <p>Customers never type a machine name. They open Munsi. After login, the door opens only their office.</p>
+    <table>
+      <thead><tr><th>Stage</th><th>What the door does</th></tr></thead>
+      <tbody>
+        <tr><td>Pilot, one Mac</td><td>HTTPS and health check on the first Mac</td></tr>
+        <tr><td>More offices</td><td>Same door. Heavy jobs wait in line if a machine is busy</td></tr>
+        <tr><td>Cluster</td><td>Send each office to the Mac or VPS that holds it</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Database and files</h2>
+    <p>Munsi uses two kinds of storage. Mixing them would let one shop see another shop.</p>
+    <table>
+      <thead><tr><th>Store</th><th>What it holds</th><th>Who can open it</th></tr></thead>
+      <tbody>
+        <tr><td>Admin database</td><td>Customers, plans, usage, caps, host health, office status</td><td>Admin panel only</td></tr>
+        <tr><td>Office database</td><td>That office’s chats, tasks, approvals, routines</td><td>That customer’s office only</td></tr>
+        <tr><td>Office files</td><td>Catalogue, clinic papers, generated images</td><td>That customer’s office only</td></tr>
+        <tr><td>Office memory</td><td>What the office remembers about the business</td><td>That customer’s office only</td></tr>
+        <tr><td>Backups</td><td>Daily copy of each office, plus the admin database</td><td>Munsi team, restore per office</td></tr>
+      </tbody>
+    </table>
+    <p>The first Mac can hold a simple admin list, plus a small database inside each office. When the cluster grows, the admin list can move to a stronger database. Office data stays split either way.</p>
+    <ul>
+      <li>A backup is taken every day.</li>
+      <li>Restore brings back one office. Other offices stay as they are.</li>
+      <li>Connected-app tokens stay with that office. They are not copied between customers.</li>
+    </ul>
+
+    <h2>7. AI module</h2>
+    <p>The AI module is the worker behind Chief and the desks. It reads the ask, plans the job, calls the model, uses WhatsApp or Instagram tools, and writes the result back to the office. The 3D screen then shows Chief walking and the desk lighting up.</p>
+    <figure>
+      <img src="images/ai-flow.svg" alt="AI module flow">
+      <figcaption>Owner ask, Chief, queue, AI worker, office update. Admin controls sit beside this path.</figcaption>
+    </figure>
+    <h3>How a job runs</h3>
+    <ol>
+      <li>The owner types, speaks, or a routine starts.</li>
+      <li>Chief decides which desk should work.</li>
+      <li>The job waits in line if that machine is already busy.</li>
+      <li>The AI worker for that office calls the model set by admin.</li>
+      <li>If a public send is needed, the office asks the owner for yes.</li>
+      <li>Chief reports in chat, and by voice if the owner is on a call.</li>
+    </ol>
+    <h3>What admin sets for AI</h3>
+    <ul>
+      <li>Default provider and model for all offices.</li>
+      <li>A spare model if the first one fails.</li>
+      <li>Daily message, token, voice, and image caps per office.</li>
+      <li>Voice on or off. Image jobs on or off.</li>
+    </ul>
+    <p>Each office keeps its own memory and tool logins. The AI worker of Clinic A cannot read Jewellery B.</p>
+
+    <h2>8. Many customers, each with a separate office</h2>
+    <div class="rule"><strong>Clinic and jewellery are not together.</strong> They are two templates. After signup, each business lives in its own locked office.</div>
+    <p>The cluster can hold many offices. Shared parts are only the door, the work line, backups, and admin. Each office stays locked.</p>
+    <figure>
+      <img src="images/users-tree.svg" alt="Separate offices">
+      <figcaption>Clinic A, Jewellery B, and Shop C may run on one host. Each office stays locked. Data does not mix.</figcaption>
+    </figure>
+    <ol>
+      <li>Customer signs up and picks one template: clinic, or jewellery.</li>
+      <li>Munsi starts a private office computer for that customer only.</li>
+      <li>Login opens only that office. The owner never sees another business.</li>
+      <li>If the host is busy, heavy work waits in line. Waiting does not mix data.</li>
+    </ol>
+    <table>
+      <thead><tr><th>Challenge</th><th>What can go wrong</th><th>Plan</th></tr></thead>
+      <tbody>
+        <tr><td>RAM and load</td><td>Too many live offices slow everyone</td><td>4 to 6 on one Mac. Then add another Mac or VPS</td></tr>
+        <tr><td>Browser work</td><td>A live browser uses a lot of memory</td><td>Queue browser jobs. Only a few run at once</td></tr>
+        <tr><td>WhatsApp / Instagram</td><td>Fast bulk send can limit or ban a shop</td><td>Guard limits, owner approval, one account per office</td></tr>
+        <tr><td>Data isolation</td><td>Shared files or logins leak chats</td><td>Separate office, files, browser, tokens</td></tr>
+        <tr><td>Backup</td><td>Disk fail loses chats and files</td><td>Daily backup. Restore one office</td></tr>
+        <tr><td>Always-on host</td><td>Sleep, power, or internet drop stops offices</td><td>Awake Macs, UPS, public HTTPS. Add VPS to the cluster</td></tr>
+        <tr><td>Running cost</td><td>AI, WhatsApp, voice, and images cost money</td><td>Per-office caps. Owner sees what ran</td></tr>
+        <tr><td>Hindi support</td><td>Owners will ask in Hindi and stall on setup</td><td>Hindi + English, Chief explains, human can take over</td></tr>
+      </tbody>
+    </table>
+
+    <h2>9. Admin panel and controls</h2>
+    <p>Admin is a small web screen for the Munsi team. It is not the customer office. Phase 1 admin can live on the same host, behind its own login.</p>
+    <figure>
+      <img src="images/munsi-admin-ui.jpg" alt="Munsi admin dashboard">
+      <figcaption>Admin screen: 4 pilot offices, usage, host health, and pause.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/admin-tree.svg" alt="Admin panel controls">
+      <figcaption>Customers, usage, AI defaults, host health, and support.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>Admin screen</th><th>What we can control</th></tr></thead>
+      <tbody>
+        <tr><td>Customers</td><td>Create an office, pick clinic or jewellery, pause or resume, see last seen</td></tr>
+        <tr><td>Usage</td><td>Messages, voice minutes, image jobs. Set daily caps per office</td></tr>
+        <tr><td>AI defaults</td><td>Provider, model, fallback model, voice on or off</td></tr>
+        <tr><td>Host health</td><td>RAM, CPU, queue length, disk, backup time, office up or down</td></tr>
+        <tr><td>Support</td><td>Reconnect an app, restore one office, reset a stuck queue, read alerts</td></tr>
+        <tr><td>Safety</td><td>Turn a feature off for one office, or for everyone, without deleting history</td></tr>
+      </tbody>
+    </table>
+    <h3>Control rules</h3>
+    <ul>
+      <li>Pause one office without stopping the others.</li>
+      <li>Caps stop one shop from using the whole cluster.</li>
+      <li>Save on AI defaults applies to new jobs after Save.</li>
+      <li>Admin can see that an office is busy. Admin does not use another customer’s WhatsApp as if it were their own.</li>
+      <li>Restore is per office.</li>
+      <li>Billing can come later. Phase 1 admin is control and support.</li>
+    </ul>
+
+    <h2>10. Features, voice, connections</h2>
+    <figure>
+      <img src="images/team-tree.svg" alt="Team trees and task path">
+      <figcaption>Two templates. A customer gets only one office: clinic, or jewellery. Not both in one room.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>Feature</th><th>What the customer gets</th><th>Phase</th></tr></thead>
+      <tbody>
+        <tr><td>3D office home</td><td>Walking staff, desk status, one screen</td><td>Phase 1 simple, Phase 2 richer</td></tr>
+        <tr><td>Chief chat</td><td>One home conversation that assigns work</td><td>Phase 1</td></tr>
+        <tr><td>Voice call</td><td>Speak and hear replies, like a call</td><td>Phase 1 take-turns, Phase 2 live call</td></tr>
+        <tr><td>WhatsApp, Instagram, Gmail</td><td>Daily desk work with approval</td><td>Phase 1</td></tr>
+        <tr><td>Admin panel</td><td>Customers, usage, caps, host health</td><td>Phase 1 small, Phase 3 fuller</td></tr>
+        <tr><td>Images, video, calendar, brief</td><td>Post drafts, appointments, morning card</td><td>Phase 2</td></tr>
+      </tbody>
+    </table>
+    <h3>Voice that feels like a call</h3>
+    <p>The owner can talk to Chief in Hindi or English. The 3D office stays on screen. First version is take-turns: owner talks, pauses, Chief answers. Live call, where the owner can interrupt, comes later. Evening summary can be a short voice note.</p>
+    <figure>
+      <img src="images/munsi-3d-voice-call.jpg" alt="Voice call concept">
+      <figcaption>Owner on a call with Chief while the office keeps working.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/munsi-phone-approve.jpg" alt="Owner approves a catalogue draft">
+      <figcaption>Owner sees the draft on the phone and taps Yes send, or Wait.</figcaption>
+    </figure>
+    <h3>What customers can connect</h3>
+    <p>Phase 1: Instagram, WhatsApp Business, Gmail. Phase 2: Calendar, Drive, Sheets. Later: Facebook, website forms, phone or SMS. Each customer connects their own accounts. Agents never ask for passwords in chat.</p>
+
+    <h2>11. Automation and templates</h2>
+    <p>After setup, that customer’s office keeps doing daily jobs on a clock, or when a new message arrives. Morning inbox check, afternoon post draft, evening report. Public posts and first customer messages wait for yes. A clinic office never runs jewellery catalogue work, and a jewellery office never runs clinic appointment work.</p>
+    <figure>
+      <img src="images/munsi-clinic-work.jpg" alt="Clinic office with doctor and staff">
+      <figcaption>Doctor / clinic: Chief, Front desk, Inbox, Social. Munsi does not give medical advice.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/munsi-3d-jewellery.jpg" alt="Jewellery office">
+      <figcaption>Jewellery shop: Chief, Catalogue, Inbox, Social, Guard, Orders.</figcaption>
+    </figure>
+
+    <h2>12. How the cluster grows</h2>
+    <figure>
+      <img src="images/hosting-tree.svg" alt="Mac and VPS cluster growth">
+      <figcaption>First Mac, then more Macs, then VPS in the same cluster. One public name throughout.</figcaption>
+    </figure>
+    <p>One 16 GB Mac can run a pilot of about 4 to 6 customers. Two Macs can hold about 8 to 12. Four Macs can hold about 16 to 24. After that we add more Macs or a VPS. The public name stays the same.</p>
+    <table>
+      <thead><tr><th>Cluster size</th><th>About how many offices</th><th>What we buy</th></tr></thead>
+      <tbody>
+        <tr><td>1 Mac</td><td>4 to 6</td><td>First Mac mini, UPS, domain</td></tr>
+        <tr><td>2 Macs</td><td>8 to 12</td><td>One more Mac, same door</td></tr>
+        <tr><td>4 Macs</td><td>16 to 24</td><td>Two more Macs</td></tr>
+        <tr><td>Macs + VPS</td><td>Grows with each machine</td><td>Add VPS for more room or stronger public internet</td></tr>
+      </tbody>
+    </table>
+    <p>This is why host cost comes down. We buy machines we own, join them, and add the next one only when the cluster is full. Monthly cloud rent for every office is not the plan.</p>
+
+    <h2>13. Build phases, as a developer from an empty project</h2>
+    <div class="rule"><strong>We start from zero.</strong> There is no Munsi code yet. I will create a new project and build every part: server, login, offices, 3D screen, Chief, tools, and admin. Each phase leaves a working piece we can open and test.</div>
+    <h3>Phase 1 — Build the first working Munsi</h3>
+    <p>This is the first real product. One Mac. Four pilot offices. Daily work with approval.</p>
+    <h3>1. Start the empty project</h3>
+    <ol>
+      <li>Create a new Munsi code project. Screens, login, and server all start here.</li>
+      <li>Set up the first Mac: always on, UPS, public IP, Munsi domain, HTTPS.</li>
+      <li>Install the Munsi server, database, daily backup, and the public door.</li>
+      <li>Add a separate admin login on the same Mac.</li>
+    </ol>
+    <h3>2. Build login and one private office</h3>
+    <ol>
+      <li>Build owner login with phone or email and password.</li>
+      <li>After login, open only that customer’s office.</li>
+      <li>Give each office its own chats, files, memory, and database.</li>
+      <li>Add two templates: clinic, and jewellery. They never share an office.</li>
+    </ol>
+    <h3>3. Build Chief and the desks</h3>
+    <ol>
+      <li>Build Chief chat. The owner types or speaks. Chief assigns the right desk.</li>
+      <li>Build Inbox, Social, and the profession desks for that template.</li>
+      <li>Add take-turns voice in Hindi and English.</li>
+      <li>Public WhatsApp send and public posts wait for owner yes.</li>
+    </ol>
+    <h3>4. Build the 3D office screen</h3>
+    <ol>
+      <li>Draw the full office on one screen.</li>
+      <li>Staff sit at their desks when idle.</li>
+      <li>When work arrives, the person gets up, walks to the desk, and asks for the job.</li>
+      <li>The working desk lights up. Needs-you shows when approval is waiting.</li>
+      <li>Chief walks back and reports what was done.</li>
+    </ol>
+    <h3>5. Connect WhatsApp, Instagram, and Gmail</h3>
+    <ol>
+      <li>Add Connect buttons inside the office.</li>
+      <li>Owner signs in with that business account. No password in chat.</li>
+      <li>Save the connection in that office only.</li>
+      <li>AI can draft. Public send still waits for yes.</li>
+    </ol>
+    <h3>6. Build admin and run the pilot</h3>
+    <ol>
+      <li>Admin can create a customer, pause an office, see usage, and set caps.</li>
+      <li>Create 4 separate pilot offices, for example 2 clinics and 2 jewellery shops.</li>
+      <li>Each owner connects their own WhatsApp and runs a morning routine.</li>
+      <li>Measure real AI, WhatsApp, voice, and host cost before public pricing.</li>
+    </ol>
+    <h3>What Phase 1 makes, in order</h3>
+    <table>
+      <thead><tr><th>Order</th><th>I build this</th><th>Why this order</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>New project, first Mac, HTTPS, backup</td><td>Nothing else can stay on without this</td></tr>
+        <tr><td>2</td><td>Login and one separate office</td><td>Each customer must stay private</td></tr>
+        <tr><td>3</td><td>Chief chat, desks, and approvals</td><td>Daily work can start</td></tr>
+        <tr><td>4</td><td>3D office: sit, get up, walk, ask</td><td>Owner can see the work move</td></tr>
+        <tr><td>5</td><td>WhatsApp, Instagram, Gmail connect</td><td>Real shop and clinic messages</td></tr>
+        <tr><td>6</td><td>Admin usage and caps, then 4-office pilot</td><td>Control cost and prove the product</td></tr>
+      </tbody>
+    </table>
+    <h3>Phase 2 — Daily product</h3>
+    <ul>
+      <li>Richer 3D movement and a live call with Chief.</li>
+      <li>Image and video drafts, calendar, daily brief.</li>
+      <li>More connected tools: Drive, Sheets, and later Facebook or website forms.</li>
+    </ul>
+    <h3>Phase 3 — More customers</h3>
+    <ul>
+      <li>Buy more Macs and add VPS to the same 24×7 cluster.</li>
+      <li>Fuller admin, customer plans, and billing.</li>
+      <li>Keep the same Munsi name when the cluster grows.</li>
+    </ul>
+    <p>How it comes together: I start with an empty project. Then the Mac. Then login and one private office. Then Chief and the 3D screen. Then WhatsApp connect. Then admin and the 4-office pilot. After that, Phase 2 adds daily polish. Phase 3 adds more machines and paid plans.</p>
+    <h3>Risks</h3>
+    <ul>
+      <li>3D on cheap Android phones may need a simpler office map.</li>
+      <li>Live call quality depends on network and voice provider.</li>
+      <li>Instagram and WhatsApp need official business accounts and daily limits.</li>
+      <li>One 16 GB Mac is only enough for the pilot.</li>
+      <li>The doctor template must not give medical advice.</li>
+      <li>WhatsApp or Instagram approval can delay Phase 1.</li>
+      <li>One Mac can stop if power or internet fails. A second Mac or VPS in the cluster reduces that risk.</li>
+      <li>A banned shop number would stop that office’s WhatsApp until recovered.</li>
+    </ul>
+
+    <h2>14. Important notes</h2>
+    <div class="cards">
+      <div class="card"><strong>This page is a plan and demo</strong><span>The landing page shows the idea. It is not the finished 3D product.</span></div>
+      <div class="card"><strong>Each customer is separate</strong><span>Clinic and jewellery never share an office, chats, or connected apps.</span></div>
+      <div class="card"><strong>Owner stays in control</strong><span>Public posts and first customer messages wait for yes.</span></div>
+      <div class="card"><strong>Clinic safety</strong><span>Munsi handles messages and reminders. It does not give medical advice.</span></div>
+    </div>
+    <h3>Onboarding one customer</h3>
+    <ol>
+      <li>Admin creates the customer and picks one template.</li>
+      <li>Munsi starts that customer’s private office.</li>
+      <li>Owner logs in and sees only that office.</li>
+      <li>Owner connects that business’s WhatsApp, Instagram, and Gmail.</li>
+      <li>Chief explains the first daily routine in Hindi or English.</li>
+    </ol>
+    <h3>Data ownership</h3>
+    <ul>
+      <li>The customer owns that office’s chats, files, and connected accounts.</li>
+      <li>If a customer leaves, admin can export that office and then delete it.</li>
+      <li>Deleting one office does not touch other customers.</li>
+    </ul>
+    <h3>What Phase 1 will not do</h3>
+    <ul>
+      <li>No shared office for two businesses.</li>
+      <li>No live phone-call interrupt yet. Take-turns voice comes first.</li>
+      <li>No medical diagnosis.</li>
+      <li>No public launch on one 16 GB Mac beyond the pilot. We add machines first.</li>
+    </ul>
+
+    <h2>15. MCP connect</h2>
+    <p>MCP is an official plug. It lets the AI office use WhatsApp, Instagram, and Gmail. Each office has its own plug. The owner taps Connect and signs in. They do not paste passwords into chat.</p>
+    <figure>
+      <img src="images/mcp-flow.svg" alt="MCP connect flow">
+      <figcaption>Owner taps Connect, signs in officially, MCP plug is saved in that office, AI can draft, owner says yes before send.</figcaption>
+    </figure>
+    <h3>How we connect MCP</h3>
+    <ol>
+      <li>Admin creates the customer and starts that separate office.</li>
+      <li>Owner opens Connected apps inside their office.</li>
+      <li>Owner taps Connect for WhatsApp, Instagram, or Gmail.</li>
+      <li>Official login opens. The owner signs in with that business account.</li>
+      <li>Munsi stores the token in that office only.</li>
+      <li>Chief and the desks can then read and draft. Public send still waits for yes.</li>
+    </ol>
+    <table>
+      <thead><tr><th>MCP tool</th><th>What the office can do</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>WhatsApp Business MCP</td><td>Read chats, draft replies, send after approval</td><td>Phase 1</td></tr>
+        <tr><td>Instagram MCP</td><td>Comments, captions, draft posts</td><td>Phase 1</td></tr>
+        <tr><td>Gmail MCP</td><td>Inbox check and draft reply</td><td>Phase 1</td></tr>
+        <tr><td>Calendar / Drive / Sheets MCP</td><td>Appointments, files, lists</td><td>Phase 2</td></tr>
+        <tr><td>Browser tool</td><td>Open a site when no official MCP exists</td><td>Phase 1, queued</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Each office has its own MCP connections. Clinic A cannot use Jewellery B’s WhatsApp.</li>
+      <li>Admin can turn one MCP tool off for one office, or for everyone.</li>
+      <li>If a token expires, the morning brief asks the owner to connect again.</li>
+      <li>MCP is the plug. Cost still comes from WhatsApp, Meta, Google, and AI use. See Pricing.</li>
+    </ul>
+
+    <h2>16. Pricing and where cost comes from</h2>
+    <p>We will not guess a public price before the pilot. First we measure real cost on 4 separate offices. Then we set customer plans.</p>
+    <h3>Where costing will come from</h3>
+    <table>
+      <thead><tr><th>Cost bucket</th><th>What we pay for</th><th>When it starts</th></tr></thead>
+      <tbody>
+        <tr><td>Build from scratch</td><td>Design, 3D office, login, offices, admin, MCP connect, testing</td><td>From the first build step</td></tr>
+        <tr><td>Host cluster</td><td>Macs, later VPS, UPS, power, internet, domain, HTTPS. Buy more machines as we grow</td><td>From first Mac onward</td></tr>
+        <tr><td>AI module</td><td>Model tokens for chat, planning, Hindi and English replies</td><td>Every office job</td></tr>
+        <tr><td>MCP / app APIs</td><td>WhatsApp Business conversations, Instagram, Gmail. Some MCP hosts also charge per connection</td><td>When an office connects a tool</td></tr>
+        <tr><td>Voice</td><td>Speech-to-text, spoken replies, later live call minutes</td><td>When the owner uses voice</td></tr>
+        <tr><td>Images and video</td><td>Post pictures, catalogue images, reel drafts</td><td>Phase 2, or if enabled in pilot</td></tr>
+        <tr><td>Support</td><td>Hindi and English help for WhatsApp and Instagram setup</td><td>Pilot onward</td></tr>
+      </tbody>
+    </table>
+    <h3>How customer pricing can work later</h3>
+    <table>
+      <thead><tr><th>Plan piece</th><th>What the customer pays for</th></tr></thead>
+      <tbody>
+        <tr><td>Office plan</td><td>One separate office, Chief, desks, 3D screen, daily routines</td></tr>
+        <tr><td>Included usage</td><td>A monthly bundle of AI messages, WhatsApp work, and voice</td></tr>
+        <tr><td>Extra usage</td><td>If the office crosses the bundle, extra AI, WhatsApp, voice, or image jobs</td></tr>
+        <tr><td>Setup help</td><td>Optional human help to connect WhatsApp and Instagram</td></tr>
+      </tbody>
+    </table>
+    <div class="cards">
+      <div class="card"><strong>Pilot</strong><span>4 separate offices on the first Mac. Measure real AI, WhatsApp, voice, and host cost.</span></div>
+      <div class="card"><strong>Lower host cost</strong><span>Own the Macs. Add one machine when full. Do not rent a cloud server per customer.</span></div>
+      <div class="card"><strong>Admin caps</strong><span>Each office gets a daily cap so one shop cannot spend the whole budget.</span></div>
+      <div class="card"><strong>Price after pilot</strong><span>Set the monthly office plan from real pilot cost, plus a margin.</span></div>
+    </div>
+    <p class="note">Exact rupee prices depend on the AI, WhatsApp, and MCP providers chosen after approval. The pricing section will be filled with real numbers after the 4-office pilot.</p>
+    <h3>Pilot success</h3>
+    <ul>
+      <li>Owner sees staff walk and approve a WhatsApp send.</li>
+      <li>Owner gets a morning brief.</li>
+      <li>Owner never sees another customer.</li>
+      <li>Admin can see usage and cost per office.</li>
+    </ul>
+
+    <h2>17. Customer problem and daily flow</h2>
+    <p>Clinic and jewellery owners lose time on WhatsApp, Instagram, missed calls, and follow-up. Munsi gives each business its own AI office for that daily work. The owner still says yes before a public send.</p>
+    <table>
+      <thead><tr><th>Time</th><th>Clinic office</th><th>Jewellery office</th></tr></thead>
+      <tbody>
+        <tr><td>Morning</td><td>Inbox checks WhatsApp. Front desk lists today’s appointments.</td><td>Inbox checks buyer chats. Catalogue desk notes new asks.</td></tr>
+        <tr><td>Day</td><td>New message: draft reply, wait for yes if needed. Social prepares a clinic post.</td><td>New buyer: draft catalogue reply. Social prepares a design post.</td></tr>
+        <tr><td>Evening</td><td>Follow-up lists tomorrow reminders. Chief sends the day report.</td><td>Orders desk lists hot buyers to call. Chief sends the day report.</td></tr>
+      </tbody>
+    </table>
+    <p>Why this is not only a chatbot: the owner sees one office, sees who is working, and can stop a send. A clinic office never does jewellery catalogue work.</p>
+
+    <h2>18. Login, devices, languages</h2>
+    <figure>
+      <img src="images/munsi-login-ui.jpg" alt="Munsi login screen">
+      <figcaption>Owner signs in with phone or email. After login, only that office opens.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>Item</th><th>Plan</th></tr></thead>
+      <tbody>
+        <tr><td>Login</td><td>Owner signs in with phone or email and password. After login, only that office opens.</td></tr>
+        <tr><td>Forgot password</td><td>Reset by phone or email. Admin can help if the owner is stuck.</td></tr>
+        <tr><td>Web</td><td>Full 3D office, chat, voice, approvals. Phase 1.</td></tr>
+        <tr><td>Android</td><td>Phone app. Same office. Cheap phones may use a simpler office map.</td></tr>
+        <tr><td>Mac and Windows</td><td>Desktop app or browser. Same office.</td></tr>
+        <tr><td>iPhone</td><td>Web first. Native iPhone app later, after Android and web work.</td></tr>
+        <tr><td>Languages</td><td>Hindi and English for screen, chat, and voice.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>19. Security, privacy, legal</h2>
+    <ul>
+      <li>HTTPS on the Munsi domain. Customer offices stay private.</li>
+      <li>Each office has its own database, files, memory, browser, and MCP tokens.</li>
+      <li>Agents never ask for passwords in chat. Connect uses official login.</li>
+      <li>Admin can see office status and usage. Admin does not use another customer’s WhatsApp as their own.</li>
+      <li>Public posts and first customer messages wait for owner yes, unless that type was already allowed.</li>
+      <li>India privacy: collect only what the office needs. Customer can ask to export or delete that office.</li>
+      <li>WhatsApp and Instagram must use official business accounts and follow those platform rules.</li>
+      <li>Clinic template: no diagnosis, no medicine advice. Messages and reminders only.</li>
+      <li>Jewellery template: no fake stock or price send without owner approval.</li>
+    </ul>
+
+    <h2>20. Timeline, team, monitoring</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Plan</th></tr></thead>
+      <tbody>
+        <tr><td>Build</td><td>Empty project first. Phase 1: Mac, login, office, Chief, 3D screen, connect, admin, 4-office pilot.</td></tr>
+        <tr><td>Suggested Phase 1 window</td><td>Build the first working Munsi, then 4 separate pilot offices. Weeks depend on WhatsApp and Instagram approval time.</td></tr>
+        <tr><td>Team</td><td>Product and build lead, plus help for 3D screen, cluster, MCP connect, and Hindi support.</td></tr>
+        <tr><td>Monitoring</td><td>Admin sees each machine’s RAM, queue, office up or down, backup time, and failed connect.</td></tr>
+        <tr><td>Alerts</td><td>Machine down, disk high, backup missed, WhatsApp login expired, office paused.</td></tr>
+        <tr><td>Backup</td><td>Daily copy off each machine. Restore one office. Other offices stay as they are.</td></tr>
+        <tr><td>If one machine fails</td><td>UPS and backups reduce the hit. A second Mac or VPS in the cluster keeps other offices up.</td></tr>
+        <tr><td>Support hours</td><td>Pilot: working-day Hindi and English help. After hours, office still runs; human reply next day unless urgent.</td></tr>
+      </tbody>
+    </table>
+    <h3>Build languages</h3>
+    <p>The product can be built with TypeScript, JavaScript, HTML, and CSS for the screens, and a server for offices, queue, AI, and MCP. The owner never needs to see this.</p>
+
+    <h2>21. Pilot go-live checklist</h2>
+    <h3>What we need from each pilot customer</h3>
+    <ul>
+      <li>One business only: clinic, or jewellery.</li>
+      <li>WhatsApp Business number for that business.</li>
+      <li>Instagram business account, if they want social work.</li>
+      <li>Gmail or email for that business.</li>
+      <li>Owner phone for login and approvals.</li>
+      <li>OK to start with approval before public send.</li>
+    </ul>
+    <h3>Go-live checks</h3>
+    <ol>
+      <li>First Mac is awake, on UPS, HTTPS works.</li>
+      <li>Admin can create one clinic office and one jewellery office, and they cannot see each other.</li>
+      <li>Owner can log in, see the 3D office, and talk to Chief.</li>
+      <li>MCP connect works for that office’s WhatsApp.</li>
+      <li>A draft waits for yes. After yes, send works.</li>
+      <li>Morning routine runs with the phone closed.</li>
+      <li>Backup and restore of one office works.</li>
+      <li>Admin can see usage and pause one office.</li>
+    </ol>
+    <h3>Decisions needed before build</h3>
+    <ul>
+      <li>Public domain name.</li>
+      <li>Which 4 pilot businesses.</li>
+      <li>AI provider and first monthly budget.</li>
+      <li>WhatsApp Business provider.</li>
+      <li>Pilot support hours.</li>
+      <li>When to buy the second Mac, and when to add a VPS.</li>
+    </ul>
+
+    <section class="ask">
+      <h2>What we need from you</h2>
+      <ol>
+        <li>Name: Munsi</li>
+        <li>3D office as the home screen, with walking characters</li>
+        <li>First templates: Doctor and Jewellery shop, each customer in a separate office</li>
+        <li>Voice: speak and take-turns call, then live call</li>
+        <li>First connections: Instagram, WhatsApp, Gmail</li>
+        <li>First host: one Mac, then more Macs and VPS joined as a 24×7 cluster</li>
+        <li>Admin panel for customers, usage, AI defaults, and cluster health</li>
+        <li>Please confirm the public domain name Munsi should use</li>
+        <li>Pilot: 4 separate offices, for example 2 clinics and 2 jewellery shops</li>
+        <li>Budget for building from scratch, first Mac, later more Macs or VPS, UPS, domain, AI, MCP tools, WhatsApp, and voice</li>
+        <li>Pilot first, then set customer pricing from real cost</li>
+        <li>Pilot support hours, and the 4 pilot businesses</li>
+        <li>AI provider, WhatsApp provider, and first monthly budget</li>
+      </ol>
+      <p>After this, Phase 1 can start. The pictures are 3D concept views. The live app will animate the same office, movement, and work.</p>
+    </section>
+  </main>
+</body>
+</html>

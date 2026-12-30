@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" role="img" aria-label="How 3D characters move and work">
+  <rect width="1100" height="640" fill="#f7f3ea"/>
+  <text x="550" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1c3d34">How characters move and work in the 3D office</text>
+  <text x="550" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b66">The full office stays on one screen. Characters walk. Desks light up. Work is shown, then reported.</text>
+
+  <rect x="40" y="84" width="240" height="250" rx="12" fill="#fff" stroke="#d9c9a4"/>
+  <text x="160" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#1c3d34">1. Idle office</text>
+  <rect x="70" y="140" width="180" height="120" rx="8" fill="#e7f0ea"/>
+  <circle cx="160" cy="190" r="16" fill="#1c3d34"/>
+  <text x="160" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1c3d34">Chief at centre</text>
+  <text x="160" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Staff sit at desks</text>
+  <text x="160" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Full office in view</text>
+
+  <rect x="300" y="84" width="240" height="250" rx="12" fill="#fff" stroke="#d9c9a4"/>
+  <text x="420" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#1c3d34">2. Task arrives</text>
+  <rect x="330" y="140" width="180" height="120" rx="8" fill="#e7f0ea"/>
+  <circle cx="420" cy="180" r="16" fill="#1c3d34"/>
+  <rect x="392" y="204" width="56" height="22" rx="10" fill="#c4a35a"/>
+  <text x="420" y="219" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1c3d34">Task</text>
+  <text x="420" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Owner talks or types</text>
+  <text x="420" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Chief stands and listens</text>
+
+  <rect x="560" y="84" width="240" height="250" rx="12" fill="#fff" stroke="#d9c9a4"/>
+  <text x="680" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#1c3d34">3. Characters walk</text>
+  <rect x="590" y="140" width="180" height="120" rx="8" fill="#e7f0ea"/>
+  <circle cx="630" cy="200" r="12" fill="#2f6f5e"/>
+  <circle cx="730" cy="170" r="12" fill="#c97b4a"/>
+  <path d="M642,196 C670,190 700,180 718,174" fill="none" stroke="#c4a35a" stroke-width="3"/>
+  <text x="680" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Chief or staff walk</text>
+  <text x="680" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">to the right desk</text>
+
+  <rect x="820" y="84" width="240" height="250" rx="12" fill="#fff" stroke="#d9c9a4"/>
+  <text x="940" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#1c3d34">4. Desk works</text>
+  <rect x="850" y="140" width="180" height="120" rx="8" fill="#fff4cc"/>
+  <circle cx="940" cy="185" r="14" fill="#c97b4a"/>
+  <rect x="910" y="208" width="60" height="28" rx="4" fill="#2f6f5e"/>
+  <text x="940" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Screen lights up</text>
+  <text x="940" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Status: Working</text>
+
+  <rect x="40" y="356" width="1020" height="250" rx="12" fill="#fff" stroke="#d9c9a4"/>
+  <text x="550" y="390" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1c3d34">What the owner sees on one screen</text>
+  <text x="550" y="424" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3d4d48">Camera stays high and wide. The whole office is visible. No need to change rooms.</text>
+  <text x="550" y="452" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3d4d48">Idle desk: staff sitting. Walking: staff moving on the floor path. Working: desk glow and a small status card.</text>
+  <text x="550" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3d4d48">Needs approval: yellow card above the desk. Done: staff walk back, Chief reports in chat or on a call.</text>
+  <text x="550" y="508" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3d4d48">Click a character or desk to open that agent's chat. The 3D office stays the home screen.</text>
+  <text x="550" y="548" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#6b746f">On a small phone the same office can show as a simpler map, with the same movement states.</text>
+  <text x="550" y="576" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#6b746f">The pictures in this plan are 3D concept views. The live app will animate these same moves.</text>
+</svg>

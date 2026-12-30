@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Munsi — 3D AI Office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12H4z"/><path d="M9 20v-6h6v6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 6h14v9H8l-3 3V6z"/></symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24"><path d="M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3z"/><path d="M6 12a6 6 0 0 0 12 0M12 18v3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M5 19l1.2-3.4A7 7 0 1 1 8.6 18L5 19z"/><path d="M9 10.5c.4 1.6 2 3.2 3.6 3.6l1-1 1.8.6-.4 1.6c-3.2.4-6.4-2.6-6.8-5.8L10 9l.6 1.8-1.6.7z"/></symbol>
+    <symbol id="i-social" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.2"/><circle cx="16.6" cy="7.4" r=".8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+    <symbol id="i-lead" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 8h5M18.5 5.5v5"/></symbol>
+    <symbol id="i-skill" viewBox="0 0 24 24"><path d="M12 3l2.2 4.6L19 8.2l-3.5 3.4.8 4.9L12 14.8 7.7 16.5l.8-4.9L5 8.2l4.8-.6L12 3z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="M4 16l5-4 4 3 3-2 4 3"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/></symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 7h.01M10 7h.01"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2l7.2 2.6v5.4c0 4.6-3 7.6-7.2 8.6-4.2-1-7.2-4-7.2-8.6V5.8L12 3.2z"/><path d="M9.2 12.1l1.9 1.9 3.8-4"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="12" rx="2"/><path d="M9 6V4M15 6V4M9 20v-2M15 20v-2M5 10h14"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M16 19a4.4 4.4 0 0 1 4.8-4"/></symbol>
+    <symbol id="i-ram" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8V6M12 8V6M17 8V6M7 16v2M12 16v2M17 16v2"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 16.5h.01"/></symbol>
+    <symbol id="i-backup" viewBox="0 0 24 24"><path d="M7 17a5 5 0 1 1 1.2-9.8A6 6 0 0 1 20 10.5 4 4 0 0 1 19 18H7z"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7.2 6.4a7 7 0 1 0 9.6 0"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 6h10M7 10h10M8 6c4 0 6 2 6 4s-2 4-6 4l7 6"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M5 7h14M5 12h10M5 17h6"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-vps" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+    <symbol id="i-chief" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 19a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  </svg>
+
+  <header class="top">
+    <a class="brand" href="#top">Munsi</a>
+    <nav>
+      <a href="#idea" data-i18n="navIdea">Idea</a>
+      <a href="#office" data-i18n="navOffice">Office</a>
+      <a href="#voice" data-i18n="navVoice">Voice</a>
+      <a href="#features" data-i18n="navFeat">Features</a>
+      <a href="#users" data-i18n="navUsers">Users</a>
+      <a href="#isolate" data-i18n="navIso">Isolated</a>
+      <a href="#host" data-i18n="navHost">Host / IP</a>
+      <a href="#arch" data-i18n="navArch">Architecture</a>
+    </nav>
+    <div class="top-actions">
+      <button class="lang" id="langBtn" type="button">हिन्दी</button>
+      <a class="btn ghost" id="downloadPdf" href="Munsi-Plan.pdf" download data-i18n="downloadPdf">Download PDF</a>
+      <button class="btn" id="playHero" type="button" data-i18n="play">Play demo</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media">
+        <video id="heroVideo" poster="assets/office-hero.png" muted playsinline loop autoplay>
+          <source src="assets/munsi-office-live.mp4" type="video/mp4">
+        </video>
+        <img class="hero-fallback" src="assets/office-hero.png" alt="Munsi 3D office with Chief, Owner, Social and Inbox">
+        <div class="hero-shade"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">For Indian clinics and shops</p>
+        <h1 data-i18n="heroTitle">Munsi is a 3D AI office for your business.</h1>
+        <p class="lead" data-i18n="heroLead">The owner talks to Chief. Chief sends work to the right desk. WhatsApp, Instagram, and daily jobs run while you watch.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#office" data-i18n="seeOffice">See the office</a>
+          <a class="btn ghost light" href="#features" data-i18n="seeFeat">See the project</a>
+        </div>
+        <div class="hero-pills">
+          <span data-i18n="pill1">Hindi + English</span>
+          <span data-i18n="pill2">WhatsApp first</span>
+          <span data-i18n="pill3">Private office</span>
+          <span data-i18n="pill4">Works 24×7</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-strip" id="project">
+      <article>
+        <svg class="ico"><use href="#i-office"/></svg>
+        <strong data-i18n="p1">Product</strong>
+        <span data-i18n="p1d">3D AI office</span>
+      </article>
+      <article>
+        <svg class="ico"><use href="#i-users"/></svg>
+        <strong data-i18n="p2">First users</strong>
+        <span data-i18n="p2d">Own office each</span>
+      </article>
+      <article>
+        <svg class="ico"><use href="#i-lock"/></svg>
+        <strong data-i18n="p3">Each customer</strong>
+        <span data-i18n="p3d">Own private computer</span>
+      </article>
+      <article>
+        <svg class="ico"><use href="#i-server"/></svg>
+        <strong data-i18n="p4">Host plan</strong>
+        <span data-i18n="p4d">Mac + VPS cluster</span>
+      </article>
+    </section>
+
+    <section id="idea">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="ideaEyebrow">The whole idea</p>
+        <h2 data-i18n="ideaTitle">One owner. One private 3D office.</h2>
+      </div>
+      <div class="idea-grid">
+        <article>
+          <svg class="ico"><use href="#i-phone"/></svg>
+          <b>1</b>
+          <h3 data-i18n="i1">Owner opens Munsi</h3>
+          <p data-i18n="i1d">Phone, web, Mac, Windows.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-lock"/></svg>
+          <b>2</b>
+          <h3 data-i18n="i2">Own isolated computer</h3>
+          <p data-i18n="i2d">Chats, WhatsApp, files stay inside.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-office"/></svg>
+          <b>3</b>
+          <h3 data-i18n="i3">3D office on screen</h3>
+          <p data-i18n="i3d">Chief and desks do the work.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-server"/></svg>
+          <b>4</b>
+          <h3 data-i18n="i4">Server stays on</h3>
+          <p data-i18n="i4d">Mac cluster, then add VPS.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="office">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="officeEyebrow">The product</p>
+        <h2 data-i18n="officeTitle">One screen. Full office.</h2>
+      </div>
+      <div class="office-stage" id="officeStage">
+        <img id="officeImg" src="assets/office-empty.jpg" alt="Munsi 3D office with empty chairs">
+        <div class="desk-glow chief" data-glow="chief"></div>
+        <div class="desk-glow owner" data-glow="owner"></div>
+        <div class="desk-glow social" data-glow="social"></div>
+        <div class="desk-glow inbox" data-glow="inbox"></div>
+        <div class="hotspot chief" data-desk="chief"><span>Chief</span></div>
+        <div class="hotspot owner" data-desk="owner"><span>Owner</span></div>
+        <div class="hotspot social" data-desk="social"><span>Social</span></div>
+        <div class="hotspot inbox" data-desk="inbox"><span>Inbox</span></div>
+        <div class="walker owner sit" id="walkerOwner" data-home="owner">
+          <img class="pose-sit" src="assets/owner-sit.png" alt="Owner sitting">
+          <b>Owner</b>
+        </div>
+        <div class="walker chief sit" id="walkerChief" data-home="chief">
+          <img class="pose-sit" src="assets/chief-sit.png" alt="Chief sitting">
+          <img class="pose-walk" src="assets/chief-walk.png" alt="Chief walking">
+          <b>Chief</b><em hidden></em>
+        </div>
+        <div class="walker social sit" id="walkerSocial" data-home="social">
+          <img class="pose-sit" src="assets/social-sit.png" alt="Social sitting">
+          <img class="pose-walk" src="assets/social-walk.png" alt="Social walking">
+          <b>Social</b><em hidden></em>
+        </div>
+        <div class="walker inbox sit" id="walkerInbox" data-home="inbox">
+          <img class="pose-sit" src="assets/inbox-sit.png" alt="Inbox sitting">
+          <img class="pose-walk" src="assets/inbox-walk.png" alt="Inbox walking">
+          <b>Inbox</b><em hidden></em>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </div>
+      <div class="chips" id="sceneChips">
+        <button class="chip active" data-scene="idle" type="button" data-i18n="idle">Idle</button>
+        <button class="chip" data-scene="shop" type="button" data-i18n="shop">Jewellery task</button>
+        <button class="chip" data-scene="clinic" type="button" data-i18n="clinic">Clinic task</button>
+        <button class="chip" data-scene="call" type="button" data-i18n="call">Voice call</button>
+        <button class="chip" data-scene="morning" type="button" data-i18n="morning">Morning auto</button>
+      </div>
+      <p class="status" id="status" data-i18n="idleStatus">Office is idle. Staff are at their desks.</p>
+      <ol class="flow" id="flow"></ol>
+      <div class="shot-row">
+        <figure>
+          <img src="assets/munsi-chief-asks.jpg" alt="Chief gets up and asks Social for the work">
+          <figcaption data-i18n="shotAsk">Chief gets up, walks over, and asks for the work.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/munsi-phone-approve.jpg" alt="Owner approves a catalogue draft on the phone">
+          <figcaption data-i18n="shotYes">Owner says yes on the phone before send.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/munsi-clinic-work.jpg" alt="Clinic office with doctor and staff">
+          <figcaption data-i18n="shotClinic">Clinic office. Separate from jewellery.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="voice">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="voiceEyebrow">Voice on the web</p>
+        <h2 data-i18n="voiceTitle">Talk to Chief like a call</h2>
+        <p class="note" data-i18n="voiceNote">The owner speaks in Hindi or English. Chief answers by voice. The 3D office stays on screen, and staff still walk to their desks.</p>
+      </div>
+      <div class="voice-grid">
+        <article>
+          <svg class="ico"><use href="#i-voice"/></svg>
+          <h3 data-i18n="v1">Take-turns call</h3>
+          <p data-i18n="v1d">Owner talks, pauses, Chief answers. First web version.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-phone"/></svg>
+          <h3 data-i18n="v2">Live call later</h3>
+          <p data-i18n="v2d">Feels like a phone call. Owner can interrupt.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-brief"/></svg>
+          <h3 data-i18n="v3">Voice note out</h3>
+          <p data-i18n="v3d">Evening summary can be spoken, not only typed.</p>
+        </article>
+      </div>
+      <div class="call-panel" id="callPanel">
+        <div class="call-head">
+          <svg class="ico"><use href="#i-voice"/></svg>
+          <div>
+            <strong data-i18n="callTitle">Web call with Chief</strong>
+            <span id="callState" data-i18n="callIdle">Tap start. Then speak or tap a line.</span>
+          </div>
+        </div>
+        <div class="call-wave" id="callWave" hidden>
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="call-log" id="callLog"></div>
+        <div class="call-actions">
+          <button class="btn" id="startCall" type="button" data-i18n="startCall">Start call</button>
+          <button class="btn ghost" id="micBtn" type="button" data-i18n="speakNow">Speak</button>
+          <button class="btn ghost" id="endCall" type="button" data-i18n="endCall">End call</button>
+        </div>
+        <div class="chips" id="callPhrases">
+          <button class="chip" data-phrase="task" type="button" data-i18n="phraseTask">Send catalogue on WhatsApp</button>
+          <button class="chip" data-phrase="yes" type="button" data-i18n="phraseYes">Yes, send it</button>
+          <button class="chip" data-phrase="no" type="button" data-i18n="phraseNo">No, wait</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="action">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="actionEyebrow">How a task works</p>
+        <h2 data-i18n="actionTitle">Tap. Assign. Work. Approve.</h2>
+      </div>
+      <div class="action-grid">
+        <article>
+          <svg class="ico"><use href="#i-chat"/></svg>
+          <b>1</b>
+          <h3 data-i18n="s1">Owner asks</h3>
+          <p data-i18n="s1d">Type or speak.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-chief"/></svg>
+          <b>2</b>
+          <h3 data-i18n="s2">Chief assigns</h3>
+          <p data-i18n="s2d">Right desk gets the job.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-pc"/></svg>
+          <b>3</b>
+          <h3 data-i18n="s3">Desk works</h3>
+          <p data-i18n="s3d">Screen lights up.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-check"/></svg>
+          <b>4</b>
+          <h3 data-i18n="s4">You approve</h3>
+          <p data-i18n="s4d">WhatsApp and posts wait for yes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="templates">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="tplEyebrow">Signup</p>
+        <h2 data-i18n="tplTitle">Pick one office</h2>
+        <p class="note" data-i18n="tplNote">A clinic and a jewellery shop never share an office.</p>
+      </div>
+      <div class="two">
+        <button class="pick" data-office="jewellery" type="button">
+          <img src="assets/office-jewellery.jpg" alt="Jewellery shop 3D office">
+          <strong data-i18n="jewel">Jewellery shop</strong>
+        </button>
+        <button class="pick" data-office="clinic" type="button">
+          <img src="assets/office-clinic.jpg" alt="Clinic 3D office">
+          <strong data-i18n="clinicName">Doctor / clinic</strong>
+        </button>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="featEyebrow">Project scope</p>
+        <h2 data-i18n="featTitle">What Munsi ships with</h2>
+        <p class="note" data-i18n="featNote">Four modules. Tap one to see the work inside it.</p>
+      </div>
+      <div class="mod-tabs" id="modTabs">
+        <button class="mod active" data-mod="office" type="button">
+          <svg class="ico"><use href="#i-office"/></svg>
+          <span data-i18n="modOffice">Office</span>
+        </button>
+        <button class="mod" data-mod="channels" type="button">
+          <svg class="ico"><use href="#i-wa"/></svg>
+          <span data-i18n="modChan">Daily channels</span>
+        </button>
+        <button class="mod" data-mod="auto" type="button">
+          <svg class="ico"><use href="#i-clock"/></svg>
+          <span data-i18n="modAuto">Automation</span>
+        </button>
+        <button class="mod" data-mod="control" type="button">
+          <svg class="ico"><use href="#i-shield"/></svg>
+          <span data-i18n="modCtrl">Control</span>
+        </button>
+      </div>
+      <div class="mod-panel" data-panel="office">
+        <ul class="feat-list">
+          <li><svg class="ico"><use href="#i-chief"/></svg><div><strong data-i18n="ft1">Chief + team agents</strong><span data-i18n="ft1d">Owner talks to Chief. Chief assigns desks.</span></div></li>
+          <li><svg class="ico"><use href="#i-office"/></svg><div><strong data-i18n="ft2">3D office screen</strong><span data-i18n="ft2d">See staff walk, work, and report.</span></div></li>
+          <li><svg class="ico"><use href="#i-chat"/></svg><div><strong data-i18n="ft4">Chat with every agent</strong><span data-i18n="ft4d">Open any desk and talk.</span></div></li>
+          <li><svg class="ico"><use href="#i-voice"/></svg><div><strong data-i18n="ft5">Voice and call</strong><span data-i18n="ft5d">Speak in Hindi or English.</span></div></li>
+          <li><svg class="ico"><use href="#i-apps"/></svg><div><strong data-i18n="ft18">Phone apps</strong><span data-i18n="ft18d">Android, plus web, Mac, Windows.</span></div></li>
+        </ul>
+      </div>
+      <div class="mod-panel" data-panel="channels" hidden>
+        <ul class="feat-list">
+          <li><svg class="ico"><use href="#i-wa"/></svg><div><strong data-i18n="ft6">WhatsApp desk</strong><span data-i18n="ft6d">Read, draft, and send after yes.</span></div></li>
+          <li><svg class="ico"><use href="#i-social"/></svg><div><strong data-i18n="ft7">Instagram / social</strong><span data-i18n="ft7d">Posts, comments, captions.</span></div></li>
+          <li><svg class="ico"><use href="#i-mail"/></svg><div><strong data-i18n="ft8">Gmail / inbox</strong><span data-i18n="ft8d">Email check and draft reply.</span></div></li>
+          <li><svg class="ico"><use href="#i-cal"/></svg><div><strong data-i18n="ft9">Calendar</strong><span data-i18n="ft9d">Appointments and reminders.</span></div></li>
+          <li><svg class="ico"><use href="#i-lead"/></svg><div><strong data-i18n="ft21">Leads and follow-up</strong><span data-i18n="ft21d">Who asked, who needs a call.</span></div></li>
+        </ul>
+      </div>
+      <div class="mod-panel" data-panel="auto" hidden>
+        <ul class="feat-list">
+          <li><svg class="ico"><use href="#i-skill"/></svg><div><strong data-i18n="ft12">Skills</strong><span data-i18n="ft12d">Ready jobs for each profession.</span></div></li>
+          <li><svg class="ico"><use href="#i-clock"/></svg><div><strong data-i18n="ft13">Daily routines</strong><span data-i18n="ft13d">Morning and evening auto work.</span></div></li>
+          <li><svg class="ico"><use href="#i-brief"/></svg><div><strong data-i18n="ft19">Daily brief</strong><span data-i18n="ft19d">One morning card: what needs you.</span></div></li>
+          <li><svg class="ico"><use href="#i-image"/></svg><div><strong data-i18n="ft16">Image generation</strong><span data-i18n="ft16d">Post and catalogue pictures.</span></div></li>
+          <li><svg class="ico"><use href="#i-video"/></svg><div><strong data-i18n="ft17">Short video</strong><span data-i18n="ft17d">Reel drafts for approval.</span></div></li>
+          <li><svg class="ico"><use href="#i-file"/></svg><div><strong data-i18n="ft22">Files and catalogue</strong><span data-i18n="ft22d">Shop and clinic documents.</span></div></li>
+          <li><svg class="ico"><use href="#i-web"/></svg><div><strong data-i18n="ft23">Website help</strong><span data-i18n="ft23d">Forms, pages, simple site work.</span></div></li>
+          <li><svg class="ico"><use href="#i-browser"/></svg><div><strong data-i18n="ft10">Browser work</strong><span data-i18n="ft10d">Open sites when no app exists.</span></div></li>
+          <li><svg class="ico"><use href="#i-pc"/></svg><div><strong data-i18n="ft11">Computer use</strong><span data-i18n="ft11d">Work on the office computer.</span></div></li>
+        </ul>
+      </div>
+      <div class="mod-panel" data-panel="control" hidden>
+        <ul class="feat-list">
+          <li><svg class="ico"><use href="#i-lock"/></svg><div><strong data-i18n="ft3">Isolated computer</strong><span data-i18n="ft3d">Each customer has a private machine.</span></div></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><div><strong data-i18n="ft14">Approvals</strong><span data-i18n="ft14d">Owner says yes before send.</span></div></li>
+          <li><svg class="ico"><use href="#i-memory"/></svg><div><strong data-i18n="ft15">Memory</strong><span data-i18n="ft15d">Office remembers the business.</span></div></li>
+          <li><svg class="ico"><use href="#i-shield"/></svg><div><strong data-i18n="ft20">Guard / safety</strong><span data-i18n="ft20d">Posting limits. No spam bursts.</span></div></li>
+          <li><svg class="ico"><use href="#i-server"/></svg><div><strong data-i18n="ft24">Always-on server</strong><span data-i18n="ft24d">Mac cluster, then add VPS.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="users">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="userEyebrow">Many customers</p>
+        <h2 data-i18n="userTitle">How multiple users are handled</h2>
+        <p class="note" data-i18n="userNote">One host. Many private offices. Work is queued. Data never mixes.</p>
+      </div>
+      <div class="user-flow">
+        <article>
+          <svg class="ico"><use href="#i-users"/></svg>
+          <b>1</b>
+          <h3 data-i18n="u1">Customer signs up</h3>
+          <p data-i18n="u1d">Picks clinic or jewellery office.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-lock"/></svg>
+          <b>2</b>
+          <h3 data-i18n="u2">Private computer starts</h3>
+          <p data-i18n="u2d">Own chats, WhatsApp, files, memory.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-office"/></svg>
+          <b>3</b>
+          <h3 data-i18n="u3">Owner sees only their office</h3>
+          <p data-i18n="u3d">Phone opens that office. Not another shop.</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-queue"/></svg>
+          <b>4</b>
+          <h3 data-i18n="u4">Heavy work waits in line</h3>
+          <p data-i18n="u4d">If the host is busy, the job queues. Data stays separate.</p>
+        </article>
+      </div>
+      <div class="cap-row">
+        <article>
+          <svg class="ico"><use href="#i-mac"/></svg>
+          <strong>4–6</strong>
+          <span data-i18n="cap1">offices on first Mac</span>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-mac"/></svg>
+          <strong>16–24</strong>
+          <span data-i18n="cap2">offices on 4 Macs</span>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-vps"/></svg>
+          <strong data-i18n="cap3n">Grow</strong>
+          <span data-i18n="cap3">Add VPS to cluster</span>
+        </article>
+      </div>
+      <div class="section-head tight">
+        <h2 data-i18n="chTitle">Challenges we must plan for</h2>
+        <p class="note" data-i18n="chNote">Tap a challenge to see how we handle it.</p>
+      </div>
+      <div class="ch-grid" id="chGrid">
+        <button class="ch active" data-ch="ram" type="button">
+          <svg class="ico"><use href="#i-ram"/></svg>
+          <span data-i18n="ch1">RAM and load</span>
+        </button>
+        <button class="ch" data-ch="browser" type="button">
+          <svg class="ico"><use href="#i-browser"/></svg>
+          <span data-i18n="ch2">Browser work</span>
+        </button>
+        <button class="ch" data-ch="social" type="button">
+          <svg class="ico"><use href="#i-wa"/></svg>
+          <span data-i18n="ch3">WhatsApp / Instagram safety</span>
+        </button>
+        <button class="ch" data-ch="iso" type="button">
+          <svg class="ico"><use href="#i-lock"/></svg>
+          <span data-i18n="ch4">Data isolation</span>
+        </button>
+        <button class="ch" data-ch="backup" type="button">
+          <svg class="ico"><use href="#i-backup"/></svg>
+          <span data-i18n="ch5">Backup</span>
+        </button>
+        <button class="ch" data-ch="power" type="button">
+          <svg class="ico"><use href="#i-power"/></svg>
+          <span data-i18n="ch6">Always-on host</span>
+        </button>
+        <button class="ch" data-ch="cost" type="button">
+          <svg class="ico"><use href="#i-rupee"/></svg>
+          <span data-i18n="ch7">Running cost</span>
+        </button>
+        <button class="ch" data-ch="support" type="button">
+          <svg class="ico"><use href="#i-voice"/></svg>
+          <span data-i18n="ch8">Hindi support</span>
+        </button>
+      </div>
+      <div class="ch-detail" id="chDetail">
+        <h3 id="chName">RAM and load</h3>
+        <p id="chRisk">Each office needs its own stack. Too many live offices on one Mac will slow everyone.</p>
+        <p id="chFix"><strong>Plan:</strong> Start with 4–6 offices on the first Mac. Then add more Macs or a VPS to the cluster.</p>
+      </div>
+    </section>
+
+    <section id="isolate">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="isoEyebrow">Isolated computer</p>
+        <h2 data-i18n="isoTitle">Each customer gets their own office machine</h2>
+        <p class="note" data-i18n="isoNote">Clinic and jewellery stay separate. One owner never sees another business.</p>
+      </div>
+      <div class="iso-host">
+        <div class="iso-mac">
+          <svg class="ico"><use href="#i-server"/></svg>
+          <strong data-i18n="isoMac">Munsi host</strong>
+          <span data-i18n="isoMacD">Mac + VPS cluster</span>
+        </div>
+        <div class="iso-row" id="isoRow">
+          <button class="iso-card active" data-office="clinic-a" type="button">
+            <svg class="ico"><use href="#i-lock"/></svg>
+            <b>Clinic A</b>
+            <span data-i18n="priv">Private computer</span>
+          </button>
+          <button class="iso-card" data-office="jewel-b" type="button">
+            <svg class="ico"><use href="#i-lock"/></svg>
+            <b>Jewellery B</b>
+            <span data-i18n="priv">Private computer</span>
+          </button>
+          <button class="iso-card" data-office="shop-c" type="button">
+            <svg class="ico"><use href="#i-lock"/></svg>
+            <b>Shop C</b>
+            <span data-i18n="priv">Private computer</span>
+          </button>
+        </div>
+      </div>
+      <div class="iso-detail" id="isoDetail">
+        <img id="isoImg" src="assets/office-clinic.jpg" alt="Isolated clinic office">
+        <div>
+          <h3 id="isoName">Clinic A</h3>
+          <ul>
+            <li data-i18n="iso1">Own 3D office and chats</li>
+            <li data-i18n="iso2">Own WhatsApp and Instagram</li>
+            <li data-i18n="iso3">Own files and AI memory</li>
+            <li data-i18n="iso4">Cannot see another customer</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="host">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="hostEyebrow">24×7 cluster</p>
+        <h2 data-i18n="hostTitle">Buy more Macs and VPS. Join them as one server.</h2>
+      </div>
+      <div class="tier-row" id="tierRow">
+        <button class="tier active" data-tier="mac" type="button">
+          <svg class="ico"><use href="#i-mac"/></svg>
+          <small>Step 1</small>
+          <strong>First Mac</strong>
+          <span>4–6 customers</span>
+        </button>
+        <button class="tier" data-tier="pc" type="button">
+          <svg class="ico"><use href="#i-mac"/></svg>
+          <small>Step 2</small>
+          <strong>More Macs</strong>
+          <span>Add when full</span>
+        </button>
+        <button class="tier" data-tier="vps" type="button">
+          <svg class="ico"><use href="#i-vps"/></svg>
+          <small>Step 3</small>
+          <strong>Add VPS</strong>
+          <span>Same cluster</span>
+        </button>
+      </div>
+      <div class="shot-row">
+        <figure>
+          <img src="assets/munsi-mac-cluster.jpg" alt="Mac mini cluster with UPS">
+          <figcaption data-i18n="shotMac">Macs stay on, joined as one 24×7 server.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/munsi-admin-ui.jpg" alt="Munsi admin dashboard">
+          <figcaption data-i18n="shotAdmin">Admin sees each office, usage, and pause.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/munsi-login-ui.jpg" alt="Munsi login screen">
+          <figcaption data-i18n="shotLogin">Owner signs in. Only that office opens.</figcaption>
+        </figure>
+      </div>
+      <div class="tier-detail" id="tierDetail">
+        <h3 id="tierName">First Mac mini, 16 GB</h3>
+        <p id="tierText">Pilot home. Always on. 4 to 6 offices.</p>
+        <div class="ip-box">
+          <span data-i18n="ipLabel">Public access</span>
+          <strong id="tierIp">Mac public IP + munsi domain, set when the Mac goes live</strong>
+        </div>
+        <ul id="tierList">
+          <li>Always on, 24×7</li>
+          <li>Each customer = isolated computer on this host</li>
+          <li>Phone and laptop only open the office</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="arch">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="archEyebrow">Architecture</p>
+        <h2 data-i18n="archTitle">How Munsi works</h2>
+      </div>
+      <div class="arch">
+        <div class="arch-col">
+          <svg class="ico"><use href="#i-apps"/></svg>
+          <h3 data-i18n="archApps">Apps</h3>
+          <p>Android · Web · Mac · Windows</p>
+        </div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-col">
+          <svg class="ico"><use href="#i-office"/></svg>
+          <h3 data-i18n="archOffice">3D office</h3>
+          <p data-i18n="archOfficeD">What the owner sees</p>
+        </div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-col">
+          <svg class="ico"><use href="#i-server"/></svg>
+          <h3 data-i18n="archServer">Munsi server</h3>
+          <p data-i18n="archServerD">Always on. Private per customer.</p>
+        </div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-col">
+          <svg class="ico"><use href="#i-chief"/></svg>
+          <h3 data-i18n="archTeam">Chief + desks</h3>
+          <p>Social · Inbox · Guard · Profession</p>
+        </div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-col">
+          <svg class="ico"><use href="#i-wa"/></svg>
+          <h3 data-i18n="archTools">Connected tools</h3>
+          <p>WhatsApp · Instagram · Gmail · AI</p>
+        </div>
+      </div>
+      <div class="lang-cards">
+        <article>
+          <svg class="ico"><use href="#i-file"/></svg>
+          <h3 data-i18n="codeLang">Build languages</h3>
+          <p>TypeScript, JavaScript, HTML, CSS</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-voice"/></svg>
+          <h3 data-i18n="userLang">User languages</h3>
+          <p>हिन्दी + English</p>
+        </article>
+        <article>
+          <svg class="ico"><use href="#i-users"/></svg>
+          <h3 data-i18n="who">Who uses it</h3>
+          <p data-i18n="whoD">Clinic and shop owners in India</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="close">
+      <h2 data-i18n="closeTitle">What we need from you</h2>
+      <p data-i18n="closeText">Approve Munsi as a 3D AI office for Indian clinics and shops, with private computers for each customer and a clear host plan.</p>
+      <p class="close-actions">
+        <a class="btn" href="Munsi-Plan.pdf" download data-i18n="downloadPdf">Download PDF</a>
+        <a class="btn ghost" href="document.html" data-i18n="readDoc">Read the full document</a>
+      </p>
+    </section>
+  </main>
+
+  <div class="mobile-bar">
+    <button class="btn" id="mobilePlay" type="button" data-i18n="play">Play demo</button>
+  </div>
+
+  <script src="app.js?v=16"></script>
+</body>
+</html>

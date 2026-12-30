@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" role="img" aria-label="Munsi office task flow">
+  <rect width="1100" height="640" fill="#f4efe4"/>
+  <text x="550" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1c3d34">When a task is given</text>
+  <text x="550" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b66">The office shows the job moving from Chief to the working desks</text>
+
+  <polygon points="550,90 980,248 550,406 120,248" fill="#d2be98" stroke="#b08958" stroke-width="2"/>
+
+  <polygon points="550,236 630,268 550,300 470,268" fill="#8a5a32"/>
+  <circle cx="550" cy="252" r="15" fill="#1c3d34"/>
+  <text x="550" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1c3d34">1. Chief hears the task</text>
+
+  <path d="M500,270 C430,290 380,310 340,330" fill="none" stroke="#c4a35a" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M600,270 C670,290 720,310 760,330" fill="none" stroke="#c4a35a" stroke-width="4"/>
+
+  <polygon points="300,292 370,320 300,348 230,320" fill="#f0c14b" stroke="#b08958"/>
+  <circle cx="300" cy="308" r="12" fill="#c97b4a"/>
+  <text x="300" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1c3d34">2. Social desk lights up</text>
+  <text x="300" y="396" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5d6b66">Instagram comments</text>
+
+  <polygon points="800,292 870,320 800,348 730,320" fill="#f0c14b" stroke="#b08958"/>
+  <circle cx="800" cy="308" r="12" fill="#d4a017"/>
+  <text x="800" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1c3d34">3. Inbox desk lights up</text>
+  <text x="800" y="396" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5d6b66">WhatsApp catalogue</text>
+
+  <polygon points="400,196 455,218 400,240 345,218" fill="#6b5b8a"/>
+  <text x="400" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1c3d34">Guard waits</text>
+  <polygon points="700,196 755,218 700,240 645,218" fill="#8a6a2f"/>
+  <text x="700" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1c3d34">Other desks idle</text>
+
+  <rect x="70" y="450" width="960" height="160" rx="12" fill="#fff" stroke="#d9c9a4"/>
+  <text x="200" y="490" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1c3d34">Owner</text>
+  <text x="200" y="512" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Gives the task</text>
+  <text x="390" y="500" font-family="Arial, sans-serif" font-size="20" fill="#c4a35a">→</text>
+  <text x="470" y="490" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1c3d34">Chief</text>
+  <text x="470" y="512" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Splits the work</text>
+  <text x="560" y="500" font-family="Arial, sans-serif" font-size="20" fill="#c4a35a">→</text>
+  <text x="680" y="490" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1c3d34">Desks work</text>
+  <text x="680" y="512" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Shown in 3D</text>
+  <text x="790" y="500" font-family="Arial, sans-serif" font-size="20" fill="#c4a35a">→</text>
+  <text x="900" y="490" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1c3d34">Chief reports</text>
+  <text x="900" y="512" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5d6b66">Done or approval</text>
+  <text x="550" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3d4d48">Example: reply to Instagram comments, and send the jewellery catalogue on WhatsApp.</text>
+  <text x="550" y="586" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#3d4d48">If a public post or customer message needs a yes, Munsi asks the owner first.</text>
+</svg>

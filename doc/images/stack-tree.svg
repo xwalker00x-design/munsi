@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" role="img" aria-label="Munsi Mac VPS stack">
+  <defs>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#14352c" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="860" fill="#f6f1e7"/>
+  <text x="48" y="46" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2" fill="#b8893d">HOST STACK</text>
+  <text x="48" y="78" font-family="Georgia, serif" font-size="28" fill="#14352c">Mac and VPS cluster, always on</text>
+  <text x="48" y="104" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#5b675f">One public door. Many private offices. More Macs or a VPS can join later. Admin sits beside the customer path.</text>
+
+  <rect x="48" y="128" width="1104" height="72" rx="12" fill="#14352c" filter="url(#s)"/>
+  <text x="72" y="158" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#e2c36a">PUBLIC INTERNET</text>
+  <text x="72" y="180" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#fff">Phone, web, Mac, Windows  →  munsi domain  →  HTTPS</text>
+
+  <line x1="600" y1="200" x2="600" y2="228" stroke="#14352c" stroke-width="1.5"/>
+
+  <rect x="48" y="228" width="1104" height="88" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <circle cx="84" cy="272" r="16" fill="#14352c"/>
+  <text x="84" y="277" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#fff">1</text>
+  <text x="116" y="262" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#14352c">Load balancer and HTTPS door</text>
+  <text x="116" y="286" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">The public door. Checks health. Sends each login to the right office, on the Mac or VPS that holds it.</text>
+
+  <line x1="600" y1="316" x2="600" y2="344" stroke="#14352c" stroke-width="1.5"/>
+  <line x1="220" y1="344" x2="980" y2="344" stroke="#14352c" stroke-width="1.5"/>
+  <line x1="220" y1="344" x2="220" y2="364" stroke="#14352c" stroke-width="1.5"/>
+  <line x1="600" y1="344" x2="600" y2="364" stroke="#14352c" stroke-width="1.5"/>
+  <line x1="980" y1="344" x2="980" y2="364" stroke="#14352c" stroke-width="1.5"/>
+
+  <rect x="48" y="364" width="344" height="168" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <circle cx="80" cy="396" r="16" fill="#1f6f5b"/>
+  <text x="80" y="401" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#fff">2</text>
+  <text x="108" y="402" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#14352c">Customer offices</text>
+  <text x="72" y="436" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Each shop or clinic gets its own</text>
+  <text x="72" y="458" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">container, files, chats, and logins.</text>
+  <text x="72" y="490" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#14352c">Clinic A  ·  Jewellery B  ·  Shop C</text>
+
+  <rect x="428" y="364" width="344" height="168" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <circle cx="460" cy="396" r="16" fill="#1f6f5b"/>
+  <text x="460" y="401" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#fff">3</text>
+  <text x="488" y="402" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#14352c">AI module</text>
+  <text x="452" y="436" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Queue, model call, voice, images.</text>
+  <text x="452" y="458" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Admin sets the default model.</text>
+  <text x="452" y="490" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#14352c">Caps and fallback live here.</text>
+
+  <rect x="808" y="364" width="344" height="168" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <circle cx="840" cy="396" r="16" fill="#8a6a2f"/>
+  <text x="840" y="401" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#fff">4</text>
+  <text x="868" y="402" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#14352c">Admin panel</text>
+  <text x="832" y="436" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Customers, usage, host health,</text>
+  <text x="832" y="458" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">pause, restore, model defaults.</text>
+  <text x="832" y="490" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#14352c">Customers never see this screen.</text>
+
+  <line x1="600" y1="532" x2="600" y2="560" stroke="#14352c" stroke-width="1.5"/>
+
+  <rect x="48" y="560" width="1104" height="120" rx="12" fill="#fff" stroke="#e4d7bc" filter="url(#s)"/>
+  <circle cx="84" cy="604" r="16" fill="#14352c"/>
+  <text x="84" y="609" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#fff">5</text>
+  <text x="116" y="598" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#14352c">Database and files</text>
+  <text x="116" y="624" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">Admin database: customers, plans, usage, host status. Each office keeps its own chat database and files. Daily backup copies leave the Mac.</text>
+  <text x="116" y="648" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5b675f">One restore brings back one office. Other shops stay untouched.</text>
+
+  <rect x="48" y="708" width="1104" height="112" rx="12" fill="#14352c"/>
+  <text x="72" y="744" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#e2c36a">WHAT MAKES THIS A 24x7 SERVER</text>
+  <text x="72" y="772" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#fff">Always on  ·  no sleep  ·  UPS  ·  public IP  ·  domain + HTTPS  ·  firewall  ·  private offices  ·  daily backup</text>
+  <text x="72" y="796" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#d7e6df">Phones only open the office. We add more Macs or a VPS to the same cluster when we need more room.</text>
+</svg>
